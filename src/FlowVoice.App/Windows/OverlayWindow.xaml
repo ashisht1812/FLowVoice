@@ -1,0 +1,204 @@
+<Window x:Class="FlowVoice.App.Windows.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FlowVoice"
+        Width="400"
+        Height="300"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize">
+    <Border CornerRadius="8" Background="#F0FFFFFF" BorderBrush="#4A90E2" BorderThickness="2" Padding="15">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" Opacity="0.3" BlurRadius="15" ShadowDepth="3"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                <Ellipse x:Name="StatusIndicator" Width="12" Height="12" Fill="#4CAF50" Margin="0,0,10,0"/>
+                <TextBlock x:Name="StatusText" Text="Listening..." FontWeight="SemiBold" FontSize="14" Foreground="#333"/>
+            </StackPanel>
+
+            <!-- Transcript Area -->
+            <Border Grid.Row="1" Background="White" CornerRadius="4" Padding="10" Margin="0,0,0,10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="TranscriptText"
+                               TextWrapping="Wrap"
+                               FontSize="13"
+                               Foreground="#333"
+                               Text="Start speaking..."/>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Command Mode UI (Hidden by default) -->
+            <StackPanel x:Name="CommandModePanel" Grid.Row="1" Visibility="Collapsed" Margin="0,0,0,10">
+                <TextBlock Text="Selected Text:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <Border Background="White" CornerRadius="4" Padding="10" MaxHeight="80" Margin="0,0,0,10">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="SelectedText" TextWrapping="Wrap" FontSize="12" Foreground="#666"/>
+                    </ScrollViewer>
+                </Border>
+
+                <TextBlock Text="Rewrite Style:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <ComboBox x:Name="StyleComboBox" Margin="0,0,0,10" Height="30"/>
+
+                <TextBox x:Name="CustomInstructionBox"
+                         Height="60"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         Margin="0,0,0,10"
+                         BorderBrush="#CCC"
+                         Padding="5"/>
+
+                <Border x:Name="ResultPanel" Visibility="Collapsed" Background="#F5F5F5" CornerRadius="4" Padding="10" Margin="0,0,0,10">
+                    <ScrollViewer MaxHeight="100" VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="ResultText" TextWrapping="Wrap" FontSize="12"/>
+                    </ScrollViewer>
+                </Border>
+            </StackPanel>
+
+            <!-- Toolbar -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="RewriteButton"
+                        Content="Rewrite"
+                        Width="80"
+                        Height="32"
+                        Margin="0,0,5,0"
+                        Background="#4A90E2"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Visibility="Collapsed"
+                        Click="RewriteButton_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="4"
+                                                Padding="10,5">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#357ABD"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button x:Name="ReplaceButton"
+                        Content="Replace"
+                        Width="80"
+                        Height="32"
+                        Margin="0,0,5,0"
+                        Background="#4CAF50"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Visibility="Collapsed"
+                        Click="ReplaceButton_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="4"
+                                                Padding="10,5">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#45A049"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button x:Name="CopyButton"
+                        Content="Copy"
+                        Width="70"
+                        Height="32"
+                        Margin="0,0,5,0"
+                        Background="#FF9800"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Visibility="Collapsed"
+                        Click="CopyButton_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="4"
+                                                Padding="10,5">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#E68900"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button x:Name="CancelButton"
+                        Content="Cancel"
+                        Width="70"
+                        Height="32"
+                        Background="#F44336"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="CancelButton_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="4"
+                                                Padding="10,5">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#D32F2F"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
